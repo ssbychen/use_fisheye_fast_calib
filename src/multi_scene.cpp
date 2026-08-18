@@ -249,7 +249,7 @@ int main(int argc, char** argv)
     std::cout << BOLDYELLOW << "[Result] RMSE: " << BOLDRED << std::fixed << std::setprecision(4)
               << res.rms << " m" << RESET << std::endl;
 
-    std::cout << BOLDYELLOW << "[Result] Multi-scene calibration: extrinsic parameters T_cam_lidar = " << RESET << std::endl;
+    std::cout << BOLDYELLOW << "[Result] Multi-scene calibration: extrinsic parameters T_lidar_to_cam = " << RESET << std::endl;
     std::cout << BOLDCYAN << std::fixed << std::setprecision(6) << T << RESET << std::endl;
 
     std::ofstream fout(multi_output_path);

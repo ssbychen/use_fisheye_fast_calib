@@ -43,3 +43,10 @@ target_link_libraries(multi_fast_calib
   ${PCL_LIBRARIES}
   ${OpenCV_LIBRARIES}
 )
+
+add_executable(offline_fisheye_calib src/offline_fisheye_calib.cpp)
+target_link_libraries(offline_fisheye_calib
+  ${catkin_LIBRARIES}
+  ${PCL_LIBRARIES}
+  ${OpenCV_LIBRARIES}
+)
