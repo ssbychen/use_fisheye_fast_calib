@@ -259,10 +259,53 @@ roslaunch fast_calib multi_calib.launch
   <font color=#a0a0a0 size=2>Placement of the calibration target for multi-scene data collection: (a) facing forward, (b) oriented to the right, (c) oriented to the left.</font>
 </p>
 
-## 4. Appendix
+## 4. Offline image + PCD calibration
+
+You can now run a standalone offline entry that reads a camera image, a saved `.pcd` file, and a camera intrinsics YAML/JSON file directly:
+
+```bash
+catkin build fast_calib
+source devel/setup.bash
+
+rosrun fast_calib offline_fisheye_calib \
+  --image /absolute/path/to/image.png \
+  --pcd /absolute/path/to/cloud.pcd \
+  --intrinsics /absolute/path/to/intrinsics.yaml \
+  --output_dir /absolute/path/to/output \
+  --distortion_model equidistant
+```
+
+Optional arguments for your own target and ROI:
+
+```bash
+  --lidar_type auto|solid|mech
+  --x_min 1.5 --x_max 3.0 --y_min -1.5 --y_max 2.0 --z_min -0.5 --z_max 2.0
+  --marker_size 0.20
+  --delta_width_qr_center 0.55 --delta_height_qr_center 0.35
+  --delta_width_circles 0.50 --delta_height_circles 0.40
+  --circle_radius 0.12
+  --min_detected_markers 3
+```
+
+Supported intrinsics file layouts include:
+
+- `camera_matrix` / `K`
+- `intrinsics: [fx, fy, cx, cy]`
+- `distortion_model`
+- `distortion_coefficients` / `distortion_coeffs` / `distCoeffs` / `D`
+
+The offline executable writes:
+
+- `reprojection.png`
+- `calib_result.yaml`
+- `circle_center_record.txt`
+
+`calib_result.yaml` stores `T_lidar_to_cam`, `R`, `t`, `rmse`, camera intrinsics, distortion coefficients, and the detected camera/LiDAR target points.
+
+## 5. Appendix
 The calibration target design is based on the [velo2cam_calibration](https://github.com/beltransen/velo2cam_calibration).
 
 For further details on the algorithm workflow, see [this document](https://github.com/xuankuzcr/FAST-Calib/blob/main/workflow.md).
-## 5. Acknowledgments
+## 6. Acknowledgments
 
 Special thanks to [Jiaming Xu](https://github.com/Xujiaming1) for his support, [Haotian Li](https://github.com/luo-xue) for the equipment, and the [velo2cam_calibration](https://github.com/beltransen/velo2cam_calibration) algorithm.

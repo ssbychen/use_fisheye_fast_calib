@@ -83,7 +83,7 @@ int main(int argc, char **argv)
       << rmse << " m" << RESET << std::endl;
     }
 
-    std::cout << BOLDYELLOW << "[Result] Single-scene calibration: extrinsic parameters T_cam_lidar = " << RESET << std::endl;
+    std::cout << BOLDYELLOW << "[Result] Single-scene calibration: extrinsic parameters T_lidar_to_cam = " << RESET << std::endl;
     std::cout << BOLDCYAN << std::fixed << std::setprecision(6) << transformation << RESET << std::endl;
 
     pcl::PointCloud<pcl::PointXYZRGB>::Ptr colored_cloud(new pcl::PointCloud<pcl::PointXYZRGB>);

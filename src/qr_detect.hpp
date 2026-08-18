@@ -37,7 +37,7 @@ class QRDetect
     cv::Mat cameraMatrix_;
     cv::Mat distCoeffs_;
 
-    QRDetect(ros::NodeHandle &nh, Params& params)
+    void initialize(const Params& params)
     {
       marker_size_ = params.marker_size;
       delta_width_qr_center_ = params.delta_width_qr_center;
@@ -72,8 +72,17 @@ class QRDetect
 
       // Initialize QR dictionary
       dictionary_ = cv::aruco::getPredefinedDictionary(cv::aruco::DICT_6X6_250);
+    }
 
+    QRDetect(ros::NodeHandle &nh, Params& params)
+    {
+      initialize(params);
       qr_pub_ = nh.advertise<sensor_msgs::PointCloud2>("qr_cloud", 1);
+    }
+
+    explicit QRDetect(const Params& params)
+    {
+      initialize(params);
     }
 
     Point2f projectPointDist(cv::Point3f pt_cv, const Mat intrinsics, const Mat distCoeffs) 

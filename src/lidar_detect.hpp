@@ -37,12 +37,7 @@ public:
     ros::Publisher center_z0_pub_;
     ros::Publisher center_pub_;
 
-    LidarDetect(ros::NodeHandle &nh, Params &params)
-        : filtered_cloud_(new pcl::PointCloud<Common::Point>),
-          plane_cloud_(new pcl::PointCloud<Common::Point>),
-          aligned_cloud_(new pcl::PointCloud<pcl::PointXYZ>),
-          edge_cloud_(new pcl::PointCloud<pcl::PointXYZ>),
-          center_z0_cloud_(new pcl::PointCloud<pcl::PointXYZ>)
+    void initialize(const Params &params)
     {
         x_min_ = params.x_min;
         x_max_ = params.x_max;
@@ -53,13 +48,32 @@ public:
         circle_radius_ = params.circle_radius;
         delta_width_circles_ = params.delta_width_circles;
         delta_height_circles_ = params.delta_height_circles;
+    }
 
+    LidarDetect(ros::NodeHandle &nh, Params &params)
+        : filtered_cloud_(new pcl::PointCloud<Common::Point>),
+          plane_cloud_(new pcl::PointCloud<Common::Point>),
+          aligned_cloud_(new pcl::PointCloud<pcl::PointXYZ>),
+          edge_cloud_(new pcl::PointCloud<pcl::PointXYZ>),
+          center_z0_cloud_(new pcl::PointCloud<pcl::PointXYZ>)
+    {
+        initialize(params);
         filtered_pub_ = nh.advertise<sensor_msgs::PointCloud2>("filtered_cloud", 1);
         plane_pub_ = nh.advertise<sensor_msgs::PointCloud2>("plane_cloud", 1);
         aligned_pub_ = nh.advertise<sensor_msgs::PointCloud2>("aligned_cloud", 1);
         edge_pub_ = nh.advertise<sensor_msgs::PointCloud2>("edge_cloud", 1);
         center_z0_pub_ = nh.advertise<sensor_msgs::PointCloud2>("center_z0_cloud", 10);
         center_pub_ = nh.advertise<sensor_msgs::PointCloud2>("center_cloud", 10);
+    }
+
+    explicit LidarDetect(const Params &params)
+        : filtered_cloud_(new pcl::PointCloud<Common::Point>),
+          plane_cloud_(new pcl::PointCloud<Common::Point>),
+          aligned_cloud_(new pcl::PointCloud<pcl::PointXYZ>),
+          edge_cloud_(new pcl::PointCloud<pcl::PointXYZ>),
+          center_z0_cloud_(new pcl::PointCloud<pcl::PointXYZ>)
+    {
+        initialize(params);
     }
 
     void detect_mech_lidar(pcl::PointCloud<Common::Point>::Ptr cloud, pcl::PointCloud<pcl::PointXYZ>::Ptr center_cloud)
